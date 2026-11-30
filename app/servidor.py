@@ -9,6 +9,7 @@ Cada usuário tem a própria simulação, guardada no banco; a base oficial nunc
 
 import gzip
 import json
+import os
 import secrets
 import threading
 import time
@@ -26,8 +27,17 @@ from banco import migracoes, repositorio
 from nucleo import analise, configuracao
 
 
+# Hospedagem (Render): NEXO_PRODUCAO=1 liga os cookies só por HTTPS e o IP real de quem acessa,
+# que chega pelos cabeçalhos do proxy. No computador de cada um, nada muda.
+PRODUCAO = os.environ.get("NEXO_PRODUCAO") == "1"
+
+
 def chave_secreta():
-    """Chave das sessões: gerada uma vez e guardada fora do código (fora do GitHub)."""
+    """Chave das sessões: gerada uma vez e guardada fora do código (fora do GitHub).
+    Na hospedagem, vem da variável NEXO_CHAVE_SECRETA: o disco do servidor é apagado a cada
+    reinício, e uma chave nova derrubaria a sessão de todo mundo."""
+    if os.environ.get("NEXO_CHAVE_SECRETA"):
+        return os.environ["NEXO_CHAVE_SECRETA"]
     arquivo = configuracao.PASTA_DADOS / ".chave_secreta"
     if not arquivo.exists():
         arquivo.write_text(secrets.token_hex(32))
@@ -45,7 +55,36 @@ app.config.update(SECRET_KEY=chave_secreta(), SESSION_COOKIE_HTTPONLY=True,
                   # uma versão nova do NEXO aparece sem precisar de Ctrl+F5
                   SEND_FILE_MAX_AGE_DEFAULT=0,
                   # importação de bases (Fase 6): arquivos de até 2 MB, mais a margem do envio
-                  MAX_CONTENT_LENGTH=3 * 1024 * 1024)
+                  MAX_CONTENT_LENGTH=3 * 1024 * 1024,
+                  SESSION_COOKIE_SECURE=PRODUCAO)
+
+
+class _IpDoVisitante:
+    """Atrás do proxy do Render, o endereço que chega ao NEXO é o do proxy. Sem isto, o limite de
+    tentativas de login valeria para todos os visitantes juntos. Usa o IP que o proxy informa:
+    CF-Connecting-IP (Cloudflare, na frente do Render) ou o último salto do X-Forwarded-For."""
+
+    def __init__(self, aplicacao):
+        self.aplicacao = aplicacao
+
+    def __call__(self, environ, start_response):
+        cloudflare = environ.get("HTTP_CF_CONNECTING_IP", "").strip()
+        encaminhado = [x.strip() for x in environ.get("HTTP_X_FORWARDED_FOR", "").split(",") if x.strip()]
+        if cloudflare or encaminhado:
+            environ["REMOTE_ADDR"] = cloudflare or encaminhado[-1]
+        if environ.get("HTTP_X_FORWARDED_PROTO") == "https":
+            environ["wsgi.url_scheme"] = "https"
+        return self.aplicacao(environ, start_response)
+
+
+if PRODUCAO:
+    app.wsgi_app = _IpDoVisitante(app.wsgi_app)
+
+
+@app.get("/saude")
+def saude():
+    """Verificação do Render: responde sem tocar no banco (o serviço pode estar acordando)."""
+    return jsonify({"ok": True})
 
 
 @app.errorhandler(413)

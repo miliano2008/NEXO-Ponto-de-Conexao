@@ -1,0 +1,34 @@
+# NEXO no Render (plano gratuito). Passo a passo: docs/hospedagem.md
+# Os segredos (senha do Aiven, chave da sessão e o ca.pem) NÃO ficam aqui: são preenchidos no painel do Render.
+services:
+  - type: web
+    name: nexo-ponto-de-conexao
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    # um processo só: a análise em memória, as importações em andamento e o limite de tentativas ficam juntos
+    startCommand: python -m app.producao && gunicorn app.servidor:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /saude
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: NEXO_PRODUCAO
+        value: "1"
+      - key: DB_SSL_CA
+        value: /etc/secrets/ca.pem
+      - key: DB_NAME
+        value: nexo
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: NEXO_CHAVE_SECRETA
+        generateValue: true
+      - key: APP_URL_BASE
+        sync: false
