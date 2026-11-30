@@ -63,6 +63,7 @@ Cada pasta tem um `README.md` explicando seus arquivos.
 | [docs/matematica.md](docs/matematica.md) | Métricas, normalização e score |
 | [docs/testes.md](docs/testes.md) | Como rodar e o que cada teste cobre |
 | [docs/fases-e-decisoes.md](docs/fases-e-decisoes.md) | Roteiro das fases 0–6 e decisões D1–D13 |
+| [docs/hospedagem.md](docs/hospedagem.md) | Publicar na web de graça (Render + Aiven) |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Histórico de versões |
 
 ## Tecnologias

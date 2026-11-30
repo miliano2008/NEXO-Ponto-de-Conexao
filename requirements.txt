@@ -11,3 +11,5 @@ reportlab>=4.1,<6       # PDF com gráficos vetoriais
 XlsxWriter>=3.1,<4      # Excel com gráficos nativos (também usada pelo python-pptx)
 python-docx>=1.1,<2     # Word
 python-pptx>=1.0,<2     # PowerPoint (e os gráficos nativos do Word)
+# Hospedagem (Render): servidor de produção. Não roda no Windows, então só é instalado no Linux.
+gunicorn>=22,<24; sys_platform != "win32"

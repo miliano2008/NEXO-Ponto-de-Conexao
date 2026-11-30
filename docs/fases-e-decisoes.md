@@ -24,7 +24,7 @@ O NEXO evolui **uma fase por vez**. Cada fase é desenvolvida na própria branch
 | D6 | Limites do upload | 300 transações, 300 contas, 2 MB, `.xlsx` e `.csv` (Fase 6) |
 | D7 | Trocar a base | Botão "Substituir", que exclui e importa de uma vez, com registro na auditoria. Na importação simples, a confirmação é digitar **SUBSTITUIR** (não há empresas cadastradas), mais o nome da nova base e o aceite de uso dos dados |
 | D8 | O que a exclusão apaga | Tudo da base (transações, contas, análises, simulações), **menos os usuários** (Fase 6) |
-| D9 | Hospedagem | **Exceção: rodar local** nas primeiras fases. O assunto volta a ser discutido mais à frente. Cloud Run e Render foram as opções avaliadas |
+| D9 | Hospedagem | **Exceção: rodar local** nas primeiras fases. Depois da Fase 6, o grupo optou pelo **Render gratuito** para apresentar o projeto na web (versão 1.1, [hospedagem.md](hospedagem.md)); o uso local continua igual |
 | D10 | GitHub | Agora: https://github.com/miliano2008/NEXO-Ponto-de-Conexao |
 | D11 | Gráficos | Gráficos SVG próprios (0 KB extra) e **Cytoscape.js** só na tela Rede. ECharts só se algum gráfico da Fase 2 exigir |
 | D12 | Exportação | **Exceção: PDF + Excel + CSV + Word + PowerPoint**, para uso em apresentações. Bibliotecas adicionais aprovadas (ReportLab, python-docx, python-pptx), desde que o desempenho continue alto |

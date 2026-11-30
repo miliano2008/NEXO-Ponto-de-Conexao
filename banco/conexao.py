@@ -17,7 +17,8 @@ from pathlib import Path
 
 from nucleo import configuracao
 
-SQLITE = configuracao.PASTA_DADOS / "nexo.db"
+# NEXO_SQLITE: outro arquivo para o banco local (usado no teste da hospedagem)
+SQLITE = Path(os.environ["NEXO_SQLITE"]) if os.environ.get("NEXO_SQLITE") else configuracao.PASTA_DADOS / "nexo.db"
 CA_PADRAO = configuracao.PASTA_DADOS / "ca.pem"
 
 try:

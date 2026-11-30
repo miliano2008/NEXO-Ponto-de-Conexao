@@ -57,6 +57,9 @@ Variáveis só para desenvolvimento e testes:
 | `NEXO_BANCO=local` | Ignora o MySQL e usa CSV + SQLite. Os testes usam esse modo para nunca tocar no banco do grupo |
 | `NEXO_MYSQL_BANCO` | Troca o nome do banco. O teste de MySQL usa `nexo_teste` |
 | `NEXO_PORTA` | Porta inicial do servidor (padrão 5000). Se estiver ocupada ou reservada pelo Windows, usa a próxima livre e abre o navegador nela |
+| `NEXO_PRODUCAO` | `1` na hospedagem (Render): cookies só por HTTPS e IP real do visitante atrás do proxy |
+| `NEXO_CHAVE_SECRETA` | Chave das sessões na hospedagem (no computador, ela fica em `banco/dados/.chave_secreta`) |
+| `NEXO_SQLITE` | Outro arquivo para o banco local (usado no teste da hospedagem) |
 | `NEXO_CHROMIUM` | Caminho de um Chrome/Chromium para o teste de navegador |
 
 Não usamos `python-dotenv`: o leitor do `.env` tem cerca de 20 linhas, aceita arquivos salvos com BOM pelo Bloco de Notas e não exige instalar mais nada.

@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.1 — Hospedagem gratuita no Render (branch `hospedagem`)
+- **Publicação na web** sem custo: Render (plano gratuito) + Aiven. Passo a passo em [hospedagem.md](hospedagem.md).
+- `render.yaml` (Blueprint): instalação, preparação do banco (`python -m app.producao`) e servidor **gunicorn**; segredos preenchidos no painel do Render, nunca no GitHub; certificado do Aiven como *Secret File*.
+- Modo produção (`NEXO_PRODUCAO=1`): cookies só por HTTPS, IP real do visitante atrás do proxy (limite de tentativas e auditoria), chave das sessões por variável e verificação `GET /saude`.
+- No computador de cada integrante, nada muda.
+- **Testes:** novo `test_hospedagem.py`, que sobe o NEXO como o Render sobe (pulado no Windows, onde o gunicorn não roda). São 13 conjuntos.
+
 ## 1.0.1 — correção (branch `correcao-simulador`)
 - **Simulador:** depois de simular, aparecia "Cannot read properties of null (reading 'classList')" no lugar do aviso de sucesso (a transação era gravada). O código ainda procurava a chave "Alertas de conta em análise", retirada de Configurações na Fase 5. Ela voltou como preferência do usuário: **Alertas de mudança de status** (ligada por padrão).
 - **Testes:** o teste no navegador confere o aviso depois de simular; uma varredura confirmou que nenhuma outra tela procura elementos que não existem mais.

@@ -13,7 +13,7 @@ import time
 
 from nucleo.configuracao import RAIZ
 
-TESTES = ["testes.test_nucleo", "testes.test_login", "testes.test_fase0", "testes.test_fase1", "testes.test_fase2", "testes.test_fase3", "testes.test_fase4", "testes.test_fase5", "testes.test_fase6", "testes.test_email"]
+TESTES = ["testes.test_nucleo", "testes.test_login", "testes.test_fase0", "testes.test_fase1", "testes.test_fase2", "testes.test_fase3", "testes.test_fase4", "testes.test_fase5", "testes.test_fase6", "testes.test_email", "testes.test_hospedagem"]
 
 
 def mysql_configurado():
