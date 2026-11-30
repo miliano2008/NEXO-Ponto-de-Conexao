@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.1.1 — CRIAR_ADMIN mostra em qual banco grava (branch `criar-admin-banco`)
+- O `CRIAR_ADMIN` mostra o banco antes de gravar. No **modo local** avisa que o administrador não valerá para o site na web nem para o grupo, e só continua se a pessoa confirmar. Com erro de conexão (ex.: senha do Aiven trocada), explica como corrigir.
+- Mostra o e-mail de login do administrador, avisa que a senha não aparece ao digitar e que definir uma senha nova desbloqueia a conta.
+
 ## 1.1 — Hospedagem gratuita no Render (branch `hospedagem`)
 - **Publicação na web** sem custo: Render (plano gratuito) + Aiven. Passo a passo em [hospedagem.md](hospedagem.md).
 - `render.yaml` (Blueprint): instalação, preparação do banco (`python -m app.producao`) e servidor **gunicorn**; segredos preenchidos no painel do Render, nunca no GitHub; certificado do Aiven como *Secret File*.
